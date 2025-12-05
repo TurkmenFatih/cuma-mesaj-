@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hayırlı Cumalar — Cuma Mesajı</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --accent: #ffd166;
+      --muted: #9aa4b2;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,209,102,0.06), transparent 8%),
+                  radial-gradient(1000px 500px at 90% 90%, rgba(78,205,196,0.03), transparent 10%),
+                  var(--bg);
+      color:#e6eef6;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:720px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    header{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:18px;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent),#ff8a65);
+      color:#081421;font-weight:700;
+      font-size:20px;
+      box-shadow: 0 6px 18px rgba(255,209,102,0.12);
+    }
+    h1{margin:0;font-size:20px}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+
+    .card{
+      margin-top:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), var(--glass));
+      padding:22px;
+      border-radius:12px;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      align-items:stretch;
+    }
+
+    .message-box{
+      min-height:120px;
+      border-radius:10px;
+      padding:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      font-size:20px;
+      line-height:1.4;
+      background: linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.02);
+      transition: transform .2s ease, opacity .25s;
+    }
+
+    .controls{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    button, .share {
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      padding:10px 14px;
+      border-radius:10px;
+      color:inherit;
+      cursor:pointer;
+      font-weight:600;
+      font-size:14px;
+      transition: transform .12s ease, background .12s ease, border-color .12s;
+    }
+    button.primary{
+      background: linear-gradient(90deg,var(--accent), #ff8a65);
+      color:#081421;
+      border: none;
+      box-shadow: 0 8px 24px rgba(255,138,101,0.12);
+    }
+    button:active{transform:translateY(2px)}
+    .small{
+      padding:8px 10px;font-size:13px;border-radius:8px;
+    }
+
+    .footer{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+      margin-top:10px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* Responsive */
+    @media (max-width:520px){
+      .message-box{font-size:18px;min-height:100px;padding:14px}
+      header{gap:10px}
+      .logo{width:48px;height:48px;font-size:18px}
+    }
+
+    /* flash animation */
+    .flash{
+      animation: pop .35s ease forwards;
+    }
+    @keyframes pop{
+      0%{transform: scale(.98); opacity:.5}
+      60%{transform: scale(1.03); opacity:1}
+      100%{transform: scale(1)}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap" role="main">
+    <header>
+      <div class="logo">CUM</div>
+      <div>
+        <h1>Hayırlı Cumalar — Cuma Mesajı</h1>
+        <p class="lead">Tek tıkla rastgele Cuma mesajı gösterir. Paylaş, indir veya kopyala.</p>
+      </div>
+    </header>
+
+    <section class="card" aria-live="polite">
+      <div id="message" class="message-box">Butona tıklayın, bu Cuma için güzel bir mesaj gelsin ✨</div>
+
+      <div class="controls" style="justify-content:space-between">
+        <div style="flex:1;display:flex;gap:10px;justify-content:center">
+          <button id="show" class="primary">Mesajı Göster</button>
+          <button id="copy" class="small">Kopyala</button>
+          <button id="download" class="small">Görsel İndir</button>
+        </div>
+
+        <div style="display:flex;gap:8px;">
+          <a id="wa" class="share" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a id="tg" class="share" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div>Mesajları düzenlemek için dosyayı açıp <code>messages</code> listesini değiştir.</div>
+        <div id="credits">Made with ❤️</div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="canvas" width="1600" height="900" style="display:none"></canvas>
+
+  <script>
+    // Mesaj listesini buradan düzenleyebilirsin:
+    const messages = [
+      "Hayırlı Cumalar! Bu Cuma kapılarınız berekete açılsın, gönülleriniz huzurla dolsun.",
+      "Rabbim bu Cumayı hayırlı kılsın, dualarınızı kabul etsin. Hayırlı Cumalar ailem!",
+      "Gönülleriniz ferah, sofralarınız bereketli, yollarınız açık olsun. Cumanız mübarek olsun.",
+      "Bugün kalbinize umut, evinize huzur konulsun. Hayırlı Cumalar🕊️",
+      "Sevdiklerinizle beraber sağlık ve huzur dolu bir Cuma geçirmeniz dileğiyle.",
+      "Cuma'nız mübarek olsun — dualarınız kabul, gönlünüz ferah olsun.",
+      "Her sabahınız cömertlik, her akşamınız şükr ile dolsun. Hayırlı Cumalar!",
+      "Bugün size ve ailenize hayır getirsin, sıkıntılar hafiflesin. Cumanız mübarek olsun.",
+      "Dualarınızın kabul olduğu, gönlünüzün huzur bulduğu bir Cuma dilerim.",
+      "Hayırlı Cumalar — Rabbim rızkınızı genişletsin, gönlünüzü ferah kılsın.",
+      "Cumanın bereketi üzerinize olsun; sevgi, sağlık ve huzur daim olsun.",
+      "Bu mübarek günde kalbiniz sevgiyle dolsun, eviniz bereketle şenlensin.",
+      "Cuma'nız mübarek olsun; her adımınız hayırla dolu olsun.",
+      "Huzurun, sevincin ve hayrın en güzel hali gönlünüzde olsun. Hayırlı Cumalar!",
+      "Bugün dualarınız göğe ulaşsın; sevdiklerinizle beraber hayırlı bir gün geçirin."
+    ];
+
+    const msgEl = document.getElementById('message');
+    const showBtn = document.getElementById('show');
+    const copyBtn = document.getElementById('copy');
+    const downloadBtn = document.getElementById('download');
+    const waLink = document.getElementById('wa');
+    const tgLink = document.getElementById('tg');
+
+    function pickRandom(){
+      const i = Math.floor(Math.random() * messages.length);
+      return messages[i];
+    }
+
+    function display(text){
+      msgEl.classList.remove('flash');
+      // small delay to restart animation
+      void msgEl.offsetWidth;
+      msgEl.textContent = text;
+      msgEl.classList.add('flash');
+      // update share links
+      const encoded = encodeURIComponent(text + " — Hayırlı Cumalar");
+      waLink.href = `https://api.whatsapp.com/send?text=${encoded}`;
+      tgLink.href = `https://t.me/share/url?url=&text=${encoded}`;
+    }
+
+    showBtn.addEventListener('click', () => {
+      const t = pickRandom();
+      display(t);
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const txt = msgEl.textContent || pickRandom();
+      try {
+        await navigator.clipboard.writeText(txt);
+        copyBtn.textContent = "Kopyalandı✓";
+        setTimeout(()=> copyBtn.textContent = "Kopyala", 1200);
+      } catch(e){
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        copyBtn.textContent = "Kopyalandı✓";
+        setTimeout(()=> copyBtn.textContent = "Kopyala", 1200);
+      }
+    });
+
+    // Görsel oluşturup indirme
+    downloadBtn.addEventListener('click', () => {
+      const text = msgEl.textContent || pickRandom();
+      renderImageAndDownload(text);
+    });
+
+    function renderImageAndDownload(text){
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+      // background
+      ctx.fillStyle = '#0b1220';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+
+      // decorative gradient
+      const g = ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+      g.addColorStop(0, 'rgba(255,209,102,0.12)');
+      g.addColorStop(1, 'rgba(78,205,196,0.06)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+
+      // white rounded box
+      const pad = 120;
+      const w = canvas.width - pad*2;
+      const h = canvas.height - pad*2;
+      roundRect(ctx, pad, pad, w, h, 32, 'rgba(255,255,255,0.02)');
+
+      // text
+      ctx.fillStyle = '#eaf2ff';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      // Title
+      ctx.font = 'bold 46px Inter, Arial';
+      ctx.fillText('Hayırlı Cumalar', canvas.width/2, pad + 70);
+
+      // message (wrap)
+      ctx.font = '34px Inter, Arial';
+      wrapText(ctx, text, canvas.width/2, canvas.height/2 - 10, w - 80, 42);
+
+      // footer small
+      ctx.font = '20px Inter, Arial';
+      ctx.fillStyle = 'rgba(230,238,246,0.75)';
+      ctx.fillText('— Sevgilerle', canvas.width/2, canvas.height - pad + 32);
+
+      // download
+      const data = canvas.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = data;
+      a.download = 'cuma-mesaji.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function roundRect(ctx, x, y, w, h, r, fillStyle){
+      ctx.beginPath();
+      ctx.moveTo(x+r, y);
+      ctx.arcTo(x+w, y, x+w, y+h, r);
+      ctx.arcTo(x+w, y+h, x, y+h, r);
+      ctx.arcTo(x, y+h, x, y, r);
+      ctx.arcTo(x, y, x+w, y, r);
+      ctx.closePath();
+      if(fillStyle){ ctx.fillStyle = fillStyle; ctx.fill(); }
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight){
+      const words = text.split(' ');
+      let line = '';
+      let lines = [];
+      for(let n=0;n<words.length;n++){
+        const testLine = line + words[n] + ' ';
+        const metrics = ctx.measureText(testLine);
+        if(metrics.width > maxWidth && n > 0){
+          lines.push(line.trim());
+          line = words[n] + ' ';
+        } else {
+          line = testLine;
+        }
+      }
+      lines.push(line.trim());
+
+      const offset = (lines.length - 1) * -lineHeight / 2;
+      ctx.fillStyle = '#eaf2ff';
+      for(let i=0;i<lines.length;i++){
+        ctx.fillText(lines[i], x, y + offset + i*lineHeight);
+      }
+    }
+
+    // initialize share links with default
+    display("Butona tıklayın, bu Cuma için güzel bir mesaj gelsin ✨");
+  </script>
+</body>
+</html>
